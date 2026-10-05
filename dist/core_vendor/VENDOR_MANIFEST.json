@@ -4,9 +4,9 @@
   "core_version": "1.0.0",
   "source_repo": "wsw-body-to-ned",
   "source_path": "src/bodyned/core",
-  "source_commit": "550d9b1d3eab56cb0edb3308d9dcbef1cc071c4d",
+  "source_commit": "81d09f41259f92623517ffb791a6e11dbb2c528d",
   "source_dirty": false,
-  "core_tree_sha256": "1a354258ceddf09033eec8bad617af7f3f4ec87da84c8c4ad3983ab1cb36d8c1",
+  "core_tree_sha256": "2b3c8d583205ab4d424d67072e9f7b4baaa61fce19d4033c20537a6932492cc7",
   "package_dir": "core",
   "python_requires": ">=3.11",
   "dependencies": {
@@ -47,12 +47,12 @@
       "bytes": 44
     },
     "core/data/loaders.py": {
-      "sha256": "7f796242b47a114fb964f2d61156e43d95ccf11e01ba7d89e6893c8318d07320",
+      "sha256": "bcda5cc0950ebbebeca2fba0eb47f81e09ebb6e94f826dbe0b339988b72ed73e",
       "bytes": 11199
     },
     "core/data/satsim_loader.py": {
-      "sha256": "da9f64bbb0ec69d690b3db53d967ab1d9b5e975657a6ef6d38e4ad5cdac6b49b",
-      "bytes": 13005
+      "sha256": "3d7eb8f745ac8030e3db7a43cb1d1a1acb3b0e2a8a3be3e1e8bb6ed991298102",
+      "bytes": 13029
     },
     "core/data/schema.py": {
       "sha256": "4bd00dbb3164288710ed2b62dbd8572fcbd2785f4c432c2349e76a5ff2324dff",
@@ -67,8 +67,8 @@
       "bytes": 2234
     },
     "core/plotting.py": {
-      "sha256": "6de9f9ec398b9dc19edca21ccb30a5595698f67bd4f03e3d46e9ebdaffed4b43",
-      "bytes": 1533
+      "sha256": "850c956175315d22b664c5db88b73acab129b53efcf83dd4e98ed2c5a48b7f33",
+      "bytes": 1538
     },
     "core/quat.py": {
       "sha256": "f9ecdfb2045c768ecdba7526773ffedcb209633fc4a4d7e1388581e9c7d3c052",

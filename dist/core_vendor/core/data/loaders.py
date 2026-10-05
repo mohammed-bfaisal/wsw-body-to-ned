@@ -16,7 +16,7 @@ from typing import Any
 
 import numpy as np
 
-from .schema import OPTIONAL, REQUIRED, SCHEMA, UNITS, FRAMES, ImuLog, sha256_file
+from .schema import FRAMES, OPTIONAL, REQUIRED, SCHEMA, UNITS, ImuLog, sha256_file
 
 #: alias -> canonical (keys are normalised: lower case, no spaces, dashes or underscores)
 ALIASES: dict[str, str] = {}

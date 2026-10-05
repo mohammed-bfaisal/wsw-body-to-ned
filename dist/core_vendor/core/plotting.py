@@ -36,12 +36,12 @@ def shade_mask(ax, t: Sequence[float], mask: Sequence[bool], color: str = "0.85"
     """Shade the spans of ``t`` where ``mask`` is True (used to show excluded samples)."""
     import numpy as np
 
-    t = np.asarray(t, float)
+    ta = np.asarray(t, float)
     m = np.asarray(mask, bool)
-    if t.size == 0 or not m.any():
+    if ta.size == 0 or not m.any():
         return
     edges = np.flatnonzero(np.diff(np.r_[0, m.astype(int), 0]))
     first = True
     for a, b in zip(edges[::2], edges[1::2]):
-        ax.axvspan(t[a], t[min(b, t.size) - 1], color=color, lw=0, label=label if first else None)
+        ax.axvspan(ta[a], ta[min(b, ta.size) - 1], color=color, lw=0, label=label if first else None)
         first = False
