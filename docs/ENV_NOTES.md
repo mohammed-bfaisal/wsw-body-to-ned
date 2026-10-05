@@ -2,8 +2,10 @@
 
 - OS: Windows 11 Pro 10.0.26200. Shells: PowerShell 5.1 (primary; no `&&`), Git Bash.
 - Python: global `python` = 3.12.10 (`python`).
-  No repo venv was needed: every dependency is already in the global interpreter. `.venv-nasaplan` was NOT
-  created (it would be excluded through `.git/info/exclude`, which already lists it).
+  Every dependency is already in the global interpreter; nothing was installed globally. For the R3 check of the
+  installed entry point, `.venv-nasaplan` was created with `--system-site-packages` and this repo installed into it
+  editable (`pip install --no-deps --no-build-isolation -e .`, no new packages); it is excluded through
+  `.git/info/exclude`. Dependencies added by this run: none.
 - Key libraries (global, nothing installed by this run): numpy 2.5.2, scipy 1.18.1, matplotlib 3.11.2,
   hypothesis 6.168.3, PyYAML 6.0.3, pytest 9.1.1, ruff 0.16.9, mypy 2.3.1.
 - Tools: git 2.55.0; gcc / g++ 16.2.0 (MSYS2 ucrt64); ffmpeg 9.0.1; octave absent (not needed: MATLAB sources
