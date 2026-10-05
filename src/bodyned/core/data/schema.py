@@ -150,10 +150,13 @@ def sha256_file(path: str | Path) -> str:
 
 
 def label_segments(t, segments: list[dict[str, Any]] | None) -> np.ndarray:
-    """Per-sample segment label from [{kind, t_start, t_end}, ...]; samples outside every segment get ''."""
+    """Per-sample segment label from [{kind, t_start, t_end}, ...] (the last segment includes its end time);
+    samples outside every segment get ''."""
     tt = np.asarray(t, float)
     out = np.full(tt.shape, "", dtype=object)
-    for s in segments or []:
-        m = (tt >= float(s["t_start"])) & (tt < float(s["t_end"]))
+    segs = list(segments or [])
+    for i, s in enumerate(segs):
+        end = float(s["t_end"])
+        m = (tt >= float(s["t_start"])) & ((tt < end) | ((i == len(segs) - 1) & (tt <= end + 1e-9)))
         out[m] = str(s.get("kind", s.get("label", "")))
     return out
