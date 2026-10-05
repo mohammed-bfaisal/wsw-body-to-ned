@@ -8,5 +8,5 @@ build/
 .hypothesis/
 reports/
 .venv*/
-dist/
+dist/*
 !dist/core_vendor/
