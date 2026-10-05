@@ -21,6 +21,29 @@ The JPL product composes matrices as A(p (x) q) = A(p) A(q), i.e. the Hamilton p
 For the left-handed form GUNNS QtoM([s, v]) = A([-v, s]) (proved by the PLAN 15 oracle E7-GUNNS-EULER), so the
 GUNNS quaternion is the conjugate of ours; its ordinary Hamilton product of the stored numbers composes the
 matrices passively, M(a (x) b) = M(a) M(b).
+
+NASA-INSPIRATION:
+  source:   nasa-itc/42@edc7457615c81e6b969a5c61c03aaf67df7e763d  Kit/Source/dcmkit.c::Q2C, mathkit.c::QxQ
+  licence:  NOSA-1.3
+  role:     ORACLE
+  what we took:   nothing copied; 42's scalar-last passive quaternion and JPL product define SHUSTER_SCALAR_LAST.
+  what we changed and why: one typed wrapper converts every convention to active Hamilton scalar-first explicitly.
+  verified by:    tests/oracle/test_oracle_42.py::test_qxq_is_shuster_product
+NASA-INSPIRATION:
+  source:   nasa/gunns@b633c7617d26eb41f6e0ab85f0dfb055761d4a47  aspects/dynamics/GunnsDynUtils.cpp::QtoM
+  licence:  NOSA-1.3
+  role:     ORACLE
+  what we took:   nothing copied; GUNNS's left-handed scalar-first quaternion (the conjugate of ours) defines
+                  LEFT_HANDED_SCALAR_FIRST.
+  what we changed and why: explicit conversion functions instead of mixed conventions in one code base.
+  verified by:    tests/oracle/test_oracle_gunns.py::test_euler_extraction_matches_gunns
+NASA-INSPIRATION:
+  source:   nasa-itc/generic_adcs@09a604fc10c8c79981ffeb2ee1792c7719674a10  fsw/shared/generic_adcs_utilities.c::QxV, QTxV, Q2C
+  licence:  none/all-rights-reserved
+  role:     CITED-ONLY
+  what we took:   nothing (read and cite only); its scalar-last convention is listed in CONVENTION_USERS.
+  what we changed and why: n/a
+  verified by:    tests/oracle/test_oracle_generic_adcs.py::test_qxv_qtxv_q2c
 """
 
 from __future__ import annotations

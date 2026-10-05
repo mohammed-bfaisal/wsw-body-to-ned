@@ -15,6 +15,21 @@ Three views, all in FRD -> NED with yaw-pitch-roll = intrinsic Z-Y'-X'':
    jump by ~79 deg between consecutive 50 Hz samples; integrating the Euler-rate equations (with their 1/cos(pitch)
    terms) demands yaw rates of 1.8e4 deg/s (RK4) to 4.6e4 deg/s (first order) and leaves 0.18 deg / 0.76 deg of
    attitude error from a single pass (numbers for the defaults; see the report table).
+
+NASA-INSPIRATION:
+  source:   nasa/gunns@b633c7617d26eb41f6e0ab85f0dfb055761d4a47  aspects/dynamics/GunnsDynEulerBase.cpp::update (TOLSING)
+  licence:  NOSA-1.3
+  role:     DESIGN-REFERENCE
+  what we took:   the idea of reporting a singularity flag instead of garbage angles near +-90 deg (via to_euler).
+  what we changed and why: the demonstration quantifies conditioning and noise amplification; no GUNNS code used.
+  verified by:    tests/unit/test_gimbal.py::test_singular_point_is_flagged_not_garbage
+NASA-INSPIRATION:
+  source:   nasa/muscat@d8a0739426a23b3e25dc66e0fa4b7152972c11df  Supporting_Functions/attitude_math/func_quat2euler.m
+  licence:  Apache-2.0
+  role:     ORACLE
+  what we took:   nothing copied; its pitch clamp at +-90 deg is contrasted with our flagged extraction.
+  what we changed and why: we flag the singularity rather than clamp silently.
+  verified by:    tests/oracle/test_oracle_muscat.py::test_func_quat2euler_and_clamp
 """
 
 from __future__ import annotations

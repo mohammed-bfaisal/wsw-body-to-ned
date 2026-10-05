@@ -11,6 +11,15 @@ Frames used across E7-E10:
 Every matrix here is a coordinate transformation ``v_dst = C @ v_src``; each is a proper rotation (det +1) and is
 its own inverse. Quaternions are active "body -> reference" in the library convention, so re-expressing an
 attitude means ``q_b2ned = q(C_ENU_TO_NED) (x) q_b2enu (x) q(C_FRD_TO_FLU)``.
+
+NASA-INSPIRATION:
+  source:   nasa/simupy-flight@70754e6916afc206e8c0abb386d1a9c98bf8f561  simupy_flight/kinematics.py::body_to_NED_dcm
+  licence:  NOSA-1.3
+  role:     ORACLE
+  what we took:   nothing copied; its FRD/NED Euler matrix is the judge of our FRD -> NED rotation (it returns the
+                  NED -> body matrix, so the comparison uses its transpose: a documented trap).
+  what we changed and why: we name directions explicitly (q_flu_enu_to_frd_ned, predict_gravity_body).
+  verified by:    tests/oracle/test_oracle_simupy.py::test_body_to_ned_dcm_is_ned_to_body
 """
 
 from __future__ import annotations
