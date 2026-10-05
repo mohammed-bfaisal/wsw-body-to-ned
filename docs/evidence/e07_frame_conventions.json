@@ -1,0 +1,133 @@
+{
+  "source": "TWIN",
+  "provenance": {
+    "source": "TWIN",
+    "satsim_version": "1.0.0",
+    "satsim_commit": "33b1c46ae9c0d620087e1812ad7849d4a0ca5567",
+    "scenario": "e07_static_poses",
+    "seed": 5,
+    "profile": "nominal",
+    "sentence": "This result is from the digital twin; it has not been measured on hardware.",
+    "output_hash": "9b4495449f63c4d6e1b6468adc9c5431d9aa183bdecd78e29e83e93e881f404f",
+    "scenario_path": null
+  },
+  "poses": {
+    "flat": {
+      "n": 200,
+      "acc_mean": [
+        -0.0007999999999999999,
+        0.04199999999999994,
+        9.818099999999971
+      ],
+      "grav_mean": [
+        0.0,
+        0.05010000000000004,
+        9.80999999999996
+      ],
+      "q_mean": [
+        0.5754066245722168,
+        0.0015466336708047593,
+        0.0020596350916064167,
+        0.8178634251670542
+      ],
+      "angle_up_active_deg": 0.05178795896088387,
+      "angle_up_passive_deg": 0.3243437373949425,
+      "mag_world": [
+        0.05808264755501469,
+        21.143615200805066,
+        -32.06149712810611
+      ],
+      "mag_world_azimuth_from_y_deg": 0.15739419040636454,
+      "grav_dot_acc_sign": 1.0,
+      "angle_grav_acc_deg": 0.04773859533342909,
+      "residual_deg_our_transform": 0.009455407262276802,
+      "residual_deg_if_sign_ignored": 179.99054459273773,
+      "euler_registers_hrp_deg": [
+        340.25,
+        0.0,
+        0.3025
+      ]
+    },
+    "pitched_30deg": {
+      "n": 200,
+      "acc_mean": [
+        -4.902699999999985,
+        0.04174999999999996,
+        8.504349999999997
+      ],
+      "grav_mean": [
+        -4.908699999999992,
+        0.01345000000000001,
+        8.490000000000007
+      ],
+      "q_mean": [
+        0.5816156203090725,
+        -0.20633523968610695,
+        0.15650283179463195,
+        0.7711393536296997
+      ],
+      "angle_up_active_deg": 0.17492957043931093,
+      "angle_up_passive_deg": 34.89594078148219,
+      "mag_world": [
+        -0.19902989682593386,
+        27.54220665630587,
+        -27.175044500523224
+      ],
+      "mag_world_azimuth_from_y_deg": -0.4140327147465661,
+      "grav_dot_acc_sign": 1.0,
+      "angle_grav_acc_deg": 0.18021690628033435,
+      "residual_deg_our_transform": 0.017168840639716146,
+      "residual_deg_if_sign_ignored": 179.9828311593603,
+      "euler_registers_hrp_deg": [
+        344.0240625,
+        30.0009375,
+        0.09125
+      ]
+    },
+    "rolled_90deg": {
+      "n": 200,
+      "acc_mean": [
+        -0.016749999999999973,
+        9.849899999999963,
+        0.06360000000000009
+      ],
+      "grav_mean": [
+        0.08010000000000007,
+        9.80999999999996,
+        -0.11704999999999982
+      ],
+      "q_mean": [
+        0.37044771714654073,
+        0.37976447523386486,
+        0.6014352021366576,
+        0.5973467417188292
+      ],
+      "angle_up_active_deg": 1.1918797194233468,
+      "angle_up_passive_deg": 64.17975594149564,
+      "mag_world": [
+        1.6971360881963022,
+        23.69593913675711,
+        -45.99506071972491
+      ],
+      "mag_world_azimuth_from_y_deg": 4.096608215556253,
+      "grav_dot_acc_sign": 1.0,
+      "angle_grav_acc_deg": 1.1955838987837093,
+      "residual_deg_our_transform": 0.004255273694508822,
+      "residual_deg_if_sign_ignored": 179.9957447263055,
+      "euler_registers_hrp_deg": [
+        334.0809375,
+        -0.4690625,
+        90.6834375
+      ]
+    }
+  },
+  "decision": {
+    "quaternion": "chip -> world, ACTIVE (v_world = q v_chip q*), Hamilton scalar-first",
+    "world_frame": "ENU w.r.t. MAGNETIC north (x east, y magnetic north, z up)",
+    "gravity_register_sign": "same sign as the accelerometer: points UP (+9.81 on z when flat), i.e. it is -g, the reaction to gravity",
+    "our_transform_validated": true,
+    "max_residual_deg_our_transform": 0.017168840639716146,
+    "min_residual_deg_if_sign_ignored": 179.9828311593603,
+    "passive_hypothesis_max_error_deg": 64.17975594149564
+  }
+}
