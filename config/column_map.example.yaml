@@ -1,0 +1,17 @@
+# Column mapping for organiser-supplied or team logs whose column names or units differ from the canonical log
+# (see src/bodyned/core/data/schema.py). The mappings are deliberately EMPTY: we have not seen an organiser log
+# yet (NOT MEASURED). Fill one in when a real file arrives, then:
+#   bodyned run --source csv:path\to\log.csv --mapping config/column_map.example.yaml --mapping-profile organiser_v1
+#
+# Matching order for every canonical column: this mapping, then the exact canonical name, then a built-in alias
+# table (case-insensitive; "Accel_X", "acc x", "gyro_x_dps", "quat_w", "gravity_x", "heading" ... are recognised).
+#
+# Structure of one profile:
+#   columns: {canonical_name: their_column_name}      e.g. {t: time_ms, qw: Quat_W, gravx: Grav_X}
+#   units:   {canonical_name: their_unit}             e.g. {t: ms, gx: rad/s, qw: lsb_bno055}
+#            known units: s ms us ns | m/s^2 g mg lsb_bno055 | deg/s rad/s rps | uT mT gauss | deg rad | 1
+#   scale:   {canonical_name: factor}                 applied after the unit conversion (e.g. a sign flip: -1)
+#   segments: [{kind: hover, t_start: 0, t_end: 10}, ...]   optional flight-plan labels (hover / forward / yaw)
+mappings:
+  organiser_v1: {}
+  team_pico_logger: {}

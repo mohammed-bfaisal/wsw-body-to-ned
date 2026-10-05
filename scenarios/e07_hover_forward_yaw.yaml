@@ -1,0 +1,32 @@
+# Experiment 7 scenario in satsim's scenario format (run with satsim's runner; satsim is not edited).
+# Hover, forward flight, a yaw turn, then pitch toward +85 and -85 deg (gimbal-lock proximity); BNO055 in NDOF at
+# 100 Hz on a drone platform; truth (body->ENU and body->NED quaternions, rates, specific force) at 20 Hz.
+#
+# This file deliberately has the same content as ..\wsw-satsim\scenarios\e07_hover_forward_yaw.yaml (written for
+# this experiment by satsim Plan 16), so the repo is self-contained: satsim's runner executes it unchanged.
+#   python -m satsim scenario run scenarios/e07_hover_forward_yaw.yaml --out <dir>
+#   bodyned run --source satsim --out reports/e07
+# Path used: satsim scenario format (no edit to satsim was needed). The pure-Python generator
+# bodyned.core.sim.trajectory (E07_SEGMENTS) produces the same segment sequence without satsim.
+twin:
+  name: e07_hover_forward_yaw
+  seed: 71
+  platform: drone
+  devices: [bno055]
+motion:
+  heading_deg: 0
+  segments:
+    - {kind: hover, duration: 10, jitter_deg: 0.3}
+    - {kind: forward, duration: 10, pitch_deg: 10, ramp_s: 2}
+    - {kind: yaw_sweep, duration: 12, rate_dps: 30}
+    - {kind: pitch_ramp, duration: 8, to_deg: 85, hold_s: 2}
+    - {kind: pitch_ramp, duration: 6, to_deg: 0}
+    - {kind: pitch_ramp, duration: 8, to_deg: -85, hold_s: 2}
+    - {kind: pitch_ramp, duration: 6, to_deg: 0}
+bno055: {mode: NDOF}
+truth: {rate_hz: 20}
+duration_s: 60
+checks:
+  - {type: samples_at_least, topic: imu, count: 5900, name: BNO055 at 100 Hz}
+  - {type: truth_rows_at_least, count: 1150, name: truth at 20 Hz (after the 0.65 s chip boot)}
+  - {type: max_pitch_deg_at_least, value: 84, name: pitch reached gimbal-lock proximity}

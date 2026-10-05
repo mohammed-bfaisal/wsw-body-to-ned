@@ -20,6 +20,10 @@ if str(REPO / "src") not in sys.path:
 # BODYNED_NO_SATSIM=1 simulates a machine without satsim.
 if SATSIM_SRC.is_dir() and os.environ.get("BODYNED_NO_SATSIM") != "1" and str(SATSIM_SRC) not in sys.path:
     sys.path.append(str(SATSIM_SRC))
+if os.environ.get("BODYNED_NO_SATSIM") == "1":
+    # satsim is an editable install on the dev machine; block it so the suite proves it passes without satsim
+    for _m in ("satsim", "satsim_client"):
+        sys.modules[_m] = None  # type: ignore[assignment]
 
 
 def satsim_available() -> bool:
