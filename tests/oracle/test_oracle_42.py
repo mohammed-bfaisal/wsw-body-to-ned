@@ -12,11 +12,10 @@ Executable: ROOT/tools/nasa_oracles/build/dcmkit_harness.exe (PLAN 15 harness), 
 
 import numpy as np
 import pytest
+from nasa_helpers import NASA, TOOLS, build_c, run_exe
 
 from bodyned.core import quat as Q
 from bodyned.core.conventions import Convention, Quat, convert
-
-from nasa_helpers import NASA, TOOLS, build_c, run_exe
 
 K = NASA / "nasa-itc/42/Kit"
 AX = {"1": "X", "2": "Y", "3": "Z"}

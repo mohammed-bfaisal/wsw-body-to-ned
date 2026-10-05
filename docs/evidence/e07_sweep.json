@@ -1,0 +1,622 @@
+{
+  "source": "TWIN",
+  "sentence": "This result is from the digital twin; it has not been measured on hardware.",
+  "profiles": [
+    "nominal",
+    "quiet",
+    "harsh",
+    "worst"
+  ],
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "duration_s": null,
+  "rows": [
+    {
+      "profile": "nominal",
+      "seed": 1,
+      "source": "TWIN",
+      "pipeline_max_deg": 0.049833018761784656,
+      "physical_hover_mean_deg": 0.4367730949665871,
+      "tilt_error_mean_deg": 2.0787515798090936
+    },
+    {
+      "profile": "nominal",
+      "seed": 2,
+      "source": "TWIN",
+      "pipeline_max_deg": 0.04904568832685102,
+      "physical_hover_mean_deg": 0.22370572473486738,
+      "tilt_error_mean_deg": 2.873816506800788
+    },
+    {
+      "profile": "nominal",
+      "seed": 3,
+      "source": "TWIN",
+      "pipeline_max_deg": 0.049375248805042966,
+      "physical_hover_mean_deg": 0.7427942766133453,
+      "tilt_error_mean_deg": 3.7768377368761894
+    },
+    {
+      "profile": "quiet",
+      "seed": 1,
+      "source": "TWIN",
+      "pipeline_max_deg": 0.05008832773683672,
+      "physical_hover_mean_deg": 0.2243869779997669,
+      "tilt_error_mean_deg": 1.7389959253633593
+    },
+    {
+      "profile": "quiet",
+      "seed": 2,
+      "source": "TWIN",
+      "pipeline_max_deg": 0.04671515828754807,
+      "physical_hover_mean_deg": 0.1281189666521746,
+      "tilt_error_mean_deg": 2.1213294442865323
+    },
+    {
+      "profile": "quiet",
+      "seed": 3,
+      "source": "TWIN",
+      "pipeline_max_deg": 0.049151512175101615,
+      "physical_hover_mean_deg": 0.419042149896746,
+      "tilt_error_mean_deg": 2.587119213058353
+    },
+    {
+      "profile": "harsh",
+      "seed": 1,
+      "source": "TWIN",
+      "pipeline_max_deg": 0.0471777930479523,
+      "physical_hover_mean_deg": 0.8444609058727339,
+      "tilt_error_mean_deg": 2.8724315543450953
+    },
+    {
+      "profile": "harsh",
+      "seed": 2,
+      "source": "TWIN",
+      "pipeline_max_deg": 0.04612923461246327,
+      "physical_hover_mean_deg": 0.359594961939297,
+      "tilt_error_mean_deg": 4.388731207755881
+    },
+    {
+      "profile": "harsh",
+      "seed": 3,
+      "source": "TWIN",
+      "pipeline_max_deg": 0.0489964145989362,
+      "physical_hover_mean_deg": 0.9302911112264265,
+      "tilt_error_mean_deg": 3.892325408841051
+    },
+    {
+      "profile": "worst",
+      "seed": 1,
+      "source": "TWIN",
+      "pipeline_max_deg": 0.04669735237099968,
+      "physical_hover_mean_deg": 2.9343402493142494,
+      "tilt_error_mean_deg": 5.396141183130218
+    },
+    {
+      "profile": "worst",
+      "seed": 2,
+      "source": "TWIN",
+      "pipeline_max_deg": 0.05257784651786681,
+      "physical_hover_mean_deg": 0.6205993606328492,
+      "tilt_error_mean_deg": 7.614424624125319
+    },
+    {
+      "profile": "worst",
+      "seed": 3,
+      "source": "TWIN",
+      "pipeline_max_deg": 0.04949106012688614,
+      "physical_hover_mean_deg": 2.7866304853271426,
+      "tilt_error_mean_deg": 8.701349660044297
+    }
+  ],
+  "by_profile": {
+    "nominal": {
+      "pipeline_max_deg": {
+        "median": 0.049375248805042966,
+        "worst": 0.049833018761784656,
+        "spread": 0.0007873304349336335,
+        "n": 3
+      },
+      "physical_hover_mean_deg": {
+        "median": 0.4367730949665871,
+        "worst": 0.7427942766133453,
+        "spread": 0.5190885518784779,
+        "n": 3
+      },
+      "tilt_error_mean_deg": {
+        "median": 2.873816506800788,
+        "worst": 3.7768377368761894,
+        "spread": 1.6980861570670958,
+        "n": 3
+      }
+    },
+    "quiet": {
+      "pipeline_max_deg": {
+        "median": 0.049151512175101615,
+        "worst": 0.05008832773683672,
+        "spread": 0.00337316944928865,
+        "n": 3
+      },
+      "physical_hover_mean_deg": {
+        "median": 0.2243869779997669,
+        "worst": 0.419042149896746,
+        "spread": 0.2909231832445714,
+        "n": 3
+      },
+      "tilt_error_mean_deg": {
+        "median": 2.1213294442865323,
+        "worst": 2.587119213058353,
+        "spread": 0.8481232876949938,
+        "n": 3
+      }
+    },
+    "harsh": {
+      "pipeline_max_deg": {
+        "median": 0.0471777930479523,
+        "worst": 0.0489964145989362,
+        "spread": 0.0028671799864729286,
+        "n": 3
+      },
+      "physical_hover_mean_deg": {
+        "median": 0.8444609058727339,
+        "worst": 0.9302911112264265,
+        "spread": 0.5706961492871294,
+        "n": 3
+      },
+      "tilt_error_mean_deg": {
+        "median": 3.892325408841051,
+        "worst": 4.388731207755881,
+        "spread": 1.5162996534107855,
+        "n": 3
+      }
+    },
+    "worst": {
+      "pipeline_max_deg": {
+        "median": 0.04949106012688614,
+        "worst": 0.05257784651786681,
+        "spread": 0.00588049414686713,
+        "n": 3
+      },
+      "physical_hover_mean_deg": {
+        "median": 2.7866304853271426,
+        "worst": 2.9343402493142494,
+        "spread": 2.3137408886814,
+        "n": 3
+      },
+      "tilt_error_mean_deg": {
+        "median": 7.614424624125319,
+        "worst": 8.701349660044297,
+        "spread": 3.3052084769140793,
+        "n": 3
+      }
+    }
+  },
+  "grid": {
+    "accel_tol_mps2": [
+      0.05,
+      0.1,
+      0.2,
+      0.3,
+      0.5
+    ],
+    "window_s": [
+      0.25,
+      0.5,
+      1.0
+    ],
+    "gyro_max_dps": [
+      20.0,
+      50.0
+    ]
+  },
+  "min_coverage": 0.1,
+  "chosen_rule_worst_case": {
+    "gyro_max_dps": 50.0,
+    "accel_tol_mps2": 0.5,
+    "window_s": 0.25,
+    "g": 9.81
+  },
+  "chosen_rule_nominal_only": {
+    "gyro_max_dps": 50.0,
+    "accel_tol_mps2": 0.1,
+    "window_s": 1.0,
+    "g": 9.81
+  },
+  "default_rule": {
+    "gyro_max_dps": 50.0,
+    "accel_tol_mps2": 0.3,
+    "window_s": 0.5,
+    "g": 9.81
+  },
+  "rule_grid": [
+    {
+      "gyro_max_dps": 20.0,
+      "accel_tol_mps2": 0.05,
+      "window_s": 0.25,
+      "g": 9.81,
+      "worst_contam_p95_deg": Infinity,
+      "median_contam_p95_deg": 4.283425284057071,
+      "worst_coverage": 0.0
+    },
+    {
+      "gyro_max_dps": 50.0,
+      "accel_tol_mps2": 0.05,
+      "window_s": 0.25,
+      "g": 9.81,
+      "worst_contam_p95_deg": Infinity,
+      "median_contam_p95_deg": 3.5637806940064123,
+      "worst_coverage": 0.0
+    },
+    {
+      "gyro_max_dps": 20.0,
+      "accel_tol_mps2": 0.05,
+      "window_s": 0.5,
+      "g": 9.81,
+      "worst_contam_p95_deg": Infinity,
+      "median_contam_p95_deg": 1.717811466247656,
+      "worst_coverage": 0.0
+    },
+    {
+      "gyro_max_dps": 50.0,
+      "accel_tol_mps2": 0.05,
+      "window_s": 0.5,
+      "g": 9.81,
+      "worst_contam_p95_deg": Infinity,
+      "median_contam_p95_deg": 0.8463372266221937,
+      "worst_coverage": 0.0
+    },
+    {
+      "gyro_max_dps": 20.0,
+      "accel_tol_mps2": 0.05,
+      "window_s": 1.0,
+      "g": 9.81,
+      "worst_contam_p95_deg": Infinity,
+      "median_contam_p95_deg": 0.642665235078742,
+      "worst_coverage": 0.0
+    },
+    {
+      "gyro_max_dps": 50.0,
+      "accel_tol_mps2": 0.05,
+      "window_s": 1.0,
+      "g": 9.81,
+      "worst_contam_p95_deg": Infinity,
+      "median_contam_p95_deg": 3.9667540279798566e-05,
+      "worst_coverage": 0.0
+    },
+    {
+      "gyro_max_dps": 20.0,
+      "accel_tol_mps2": 0.1,
+      "window_s": 0.25,
+      "g": 9.81,
+      "worst_contam_p95_deg": 10.000003275245685,
+      "median_contam_p95_deg": 2.95738844086599,
+      "worst_coverage": 0.016006739679865205
+    },
+    {
+      "gyro_max_dps": 50.0,
+      "accel_tol_mps2": 0.1,
+      "window_s": 0.25,
+      "g": 9.81,
+      "worst_contam_p95_deg": 10.000003275245685,
+      "median_contam_p95_deg": 1.4260076074847707,
+      "worst_coverage": 0.016006739679865205
+    },
+    {
+      "gyro_max_dps": 20.0,
+      "accel_tol_mps2": 0.1,
+      "window_s": 0.5,
+      "g": 9.81,
+      "worst_contam_p95_deg": 10.000003275245685,
+      "median_contam_p95_deg": 2.461300864786215,
+      "worst_coverage": 0.006739679865206402
+    },
+    {
+      "gyro_max_dps": 50.0,
+      "accel_tol_mps2": 0.1,
+      "window_s": 0.5,
+      "g": 9.81,
+      "worst_contam_p95_deg": 10.000003275245685,
+      "median_contam_p95_deg": 0.9026340934649837,
+      "worst_coverage": 0.006739679865206402
+    },
+    {
+      "gyro_max_dps": 20.0,
+      "accel_tol_mps2": 0.1,
+      "window_s": 1.0,
+      "g": 9.81,
+      "worst_contam_p95_deg": Infinity,
+      "median_contam_p95_deg": 0.9321187258205376,
+      "worst_coverage": 0.0
+    },
+    {
+      "gyro_max_dps": 50.0,
+      "accel_tol_mps2": 0.1,
+      "window_s": 1.0,
+      "g": 9.81,
+      "worst_contam_p95_deg": Infinity,
+      "median_contam_p95_deg": 0.1974429122648244,
+      "worst_coverage": 0.0
+    },
+    {
+      "gyro_max_dps": 20.0,
+      "accel_tol_mps2": 0.2,
+      "window_s": 0.25,
+      "g": 9.81,
+      "worst_contam_p95_deg": 10.000003275245685,
+      "median_contam_p95_deg": 9.999995564757459,
+      "worst_coverage": 0.13900589721988205
+    },
+    {
+      "gyro_max_dps": 50.0,
+      "accel_tol_mps2": 0.2,
+      "window_s": 0.25,
+      "g": 9.81,
+      "worst_contam_p95_deg": 10.000003275245685,
+      "median_contam_p95_deg": 9.999995564757459,
+      "worst_coverage": 0.14406065711878685
+    },
+    {
+      "gyro_max_dps": 20.0,
+      "accel_tol_mps2": 0.2,
+      "window_s": 0.5,
+      "g": 9.81,
+      "worst_contam_p95_deg": 10.000003275245685,
+      "median_contam_p95_deg": 9.999995564757459,
+      "worst_coverage": 0.12973883740522324
+    },
+    {
+      "gyro_max_dps": 50.0,
+      "accel_tol_mps2": 0.2,
+      "window_s": 0.5,
+      "g": 9.81,
+      "worst_contam_p95_deg": 10.000003275245685,
+      "median_contam_p95_deg": 9.999995564757459,
+      "worst_coverage": 0.12973883740522324
+    },
+    {
+      "gyro_max_dps": 20.0,
+      "accel_tol_mps2": 0.2,
+      "window_s": 1.0,
+      "g": 9.81,
+      "worst_contam_p95_deg": 10.000003275245685,
+      "median_contam_p95_deg": 9.999995564757459,
+      "worst_coverage": 0.11288963774220724
+    },
+    {
+      "gyro_max_dps": 50.0,
+      "accel_tol_mps2": 0.2,
+      "window_s": 1.0,
+      "g": 9.81,
+      "worst_contam_p95_deg": 10.000003275245685,
+      "median_contam_p95_deg": 9.999995564757459,
+      "worst_coverage": 0.11288963774220724
+    },
+    {
+      "gyro_max_dps": 20.0,
+      "accel_tol_mps2": 0.3,
+      "window_s": 0.25,
+      "g": 9.81,
+      "worst_contam_p95_deg": 10.000003275245685,
+      "median_contam_p95_deg": 9.999997593228567,
+      "worst_coverage": 0.4860994102780118
+    },
+    {
+      "gyro_max_dps": 50.0,
+      "accel_tol_mps2": 0.3,
+      "window_s": 0.25,
+      "g": 9.81,
+      "worst_contam_p95_deg": 10.000003275245685,
+      "median_contam_p95_deg": 9.999997593228567,
+      "worst_coverage": 0.6925021061499579
+    },
+    {
+      "gyro_max_dps": 20.0,
+      "accel_tol_mps2": 0.3,
+      "window_s": 0.5,
+      "g": 9.81,
+      "worst_contam_p95_deg": 10.000003275245685,
+      "median_contam_p95_deg": 9.999997593228567,
+      "worst_coverage": 0.44313395113732096
+    },
+    {
+      "gyro_max_dps": 50.0,
+      "accel_tol_mps2": 0.3,
+      "window_s": 0.5,
+      "g": 9.81,
+      "worst_contam_p95_deg": 10.000003275245685,
+      "median_contam_p95_deg": 9.999997593228567,
+      "worst_coverage": 0.6537489469250211
+    },
+    {
+      "gyro_max_dps": 20.0,
+      "accel_tol_mps2": 0.3,
+      "window_s": 1.0,
+      "g": 9.81,
+      "worst_contam_p95_deg": 10.000003275245685,
+      "median_contam_p95_deg": 9.999997593228567,
+      "worst_coverage": 0.396798652064027
+    },
+    {
+      "gyro_max_dps": 50.0,
+      "accel_tol_mps2": 0.3,
+      "window_s": 1.0,
+      "g": 9.81,
+      "worst_contam_p95_deg": 10.000003275245685,
+      "median_contam_p95_deg": 9.999997593228567,
+      "worst_coverage": 0.615838247683235
+    },
+    {
+      "gyro_max_dps": 20.0,
+      "accel_tol_mps2": 0.5,
+      "window_s": 0.25,
+      "g": 9.81,
+      "worst_contam_p95_deg": 10.000003275245685,
+      "median_contam_p95_deg": 9.999997593228567,
+      "worst_coverage": 0.793597304128054
+    },
+    {
+      "gyro_max_dps": 50.0,
+      "accel_tol_mps2": 0.5,
+      "window_s": 0.25,
+      "g": 9.81,
+      "worst_contam_p95_deg": 10.000003275245685,
+      "median_contam_p95_deg": 9.999997593228567,
+      "worst_coverage": 1.0
+    },
+    {
+      "gyro_max_dps": 20.0,
+      "accel_tol_mps2": 0.5,
+      "window_s": 0.5,
+      "g": 9.81,
+      "worst_contam_p95_deg": 10.000003275245685,
+      "median_contam_p95_deg": 9.999997593228567,
+      "worst_coverage": 0.7893850042123
+    },
+    {
+      "gyro_max_dps": 50.0,
+      "accel_tol_mps2": 0.5,
+      "window_s": 0.5,
+      "g": 9.81,
+      "worst_contam_p95_deg": 10.000003275245685,
+      "median_contam_p95_deg": 9.999997593228567,
+      "worst_coverage": 1.0
+    },
+    {
+      "gyro_max_dps": 20.0,
+      "accel_tol_mps2": 0.5,
+      "window_s": 1.0,
+      "g": 9.81,
+      "worst_contam_p95_deg": 10.000003275245685,
+      "median_contam_p95_deg": 9.999997593228567,
+      "worst_coverage": 0.780960404380792
+    },
+    {
+      "gyro_max_dps": 50.0,
+      "accel_tol_mps2": 0.5,
+      "window_s": 1.0,
+      "g": 9.81,
+      "worst_contam_p95_deg": 10.000003275245685,
+      "median_contam_p95_deg": 9.999997593228567,
+      "worst_coverage": 1.0
+    }
+  ],
+  "profile_mismatch": [
+    {
+      "rule": "worst-case choice",
+      "profile": "nominal",
+      "contam_p95_worst_deg": 10.000003275245685,
+      "coverage_worst": 1.0
+    },
+    {
+      "rule": "tuned on nominal",
+      "profile": "nominal",
+      "contam_p95_worst_deg": 0.3948379242595231,
+      "coverage_worst": 0.8508845829823083
+    },
+    {
+      "rule": "default (50 dps, 0.3 m/s^2, 0.5 s)",
+      "profile": "nominal",
+      "contam_p95_worst_deg": 10.000003275245685,
+      "coverage_worst": 1.0
+    },
+    {
+      "rule": "worst-case choice",
+      "profile": "quiet",
+      "contam_p95_worst_deg": 10.000003275245685,
+      "coverage_worst": 1.0
+    },
+    {
+      "rule": "tuned on nominal",
+      "profile": "quiet",
+      "contam_p95_worst_deg": 4.597096977164661e-05,
+      "coverage_worst": 0.8626790227464195
+    },
+    {
+      "rule": "default (50 dps, 0.3 m/s^2, 0.5 s)",
+      "profile": "quiet",
+      "contam_p95_worst_deg": 10.000003275245685,
+      "coverage_worst": 1.0
+    },
+    {
+      "rule": "worst-case choice",
+      "profile": "harsh",
+      "contam_p95_worst_deg": 10.000003275245685,
+      "coverage_worst": 1.0
+    },
+    {
+      "rule": "tuned on nominal",
+      "profile": "harsh",
+      "contam_p95_worst_deg": 7.8181612310072435,
+      "coverage_worst": 0.11288963774220724
+    },
+    {
+      "rule": "default (50 dps, 0.3 m/s^2, 0.5 s)",
+      "profile": "harsh",
+      "contam_p95_worst_deg": 10.000003275245685,
+      "coverage_worst": 0.991575400168492
+    },
+    {
+      "rule": "worst-case choice",
+      "profile": "worst",
+      "contam_p95_worst_deg": 10.000003275245685,
+      "coverage_worst": 1.0
+    },
+    {
+      "rule": "tuned on nominal",
+      "profile": "worst",
+      "contam_p95_worst_deg": Infinity,
+      "coverage_worst": 0.0
+    },
+    {
+      "rule": "default (50 dps, 0.3 m/s^2, 0.5 s)",
+      "profile": "worst",
+      "contam_p95_worst_deg": 10.000003275245685,
+      "coverage_worst": 0.6537489469250211
+    }
+  ],
+  "knobs": [
+    {
+      "knob": "gyro_bias",
+      "scale": 4.0,
+      "physical_hover_mean_deg": 1.9044863391387248,
+      "nominal_deg": 0.4367730949665871,
+      "change_deg": 1.4677132441721377,
+      "tilt_error_mean_deg": 2.4585391454147283
+    },
+    {
+      "knob": "gyro_noise",
+      "scale": 4.0,
+      "physical_hover_mean_deg": 0.4402846269064153,
+      "nominal_deg": 0.4367730949665871,
+      "change_deg": 0.003511531939828172,
+      "tilt_error_mean_deg": 2.078017181587617
+    },
+    {
+      "knob": "accel_noise",
+      "scale": 4.0,
+      "physical_hover_mean_deg": 0.5123944692075323,
+      "nominal_deg": 0.4367730949665871,
+      "change_deg": 0.07562137424094517,
+      "tilt_error_mean_deg": 2.0788761714093305
+    },
+    {
+      "knob": "accel_bias",
+      "scale": 4.0,
+      "physical_hover_mean_deg": 0.43286987871858246,
+      "nominal_deg": 0.4367730949665871,
+      "change_deg": -0.0039032162480046595,
+      "tilt_error_mean_deg": 2.7935310431127665
+    },
+    {
+      "knob": "mag_hard_iron",
+      "scale": 4.0,
+      "physical_hover_mean_deg": 0.6857124502651953,
+      "nominal_deg": 0.4367730949665871,
+      "change_deg": 0.24893935529860822,
+      "tilt_error_mean_deg": 4.094533656943476
+    }
+  ],
+  "table_markdown": "Source: TWIN. This result is from the digital twin; it has not been measured on hardware.\n\n| profile | pipeline max (deg) median / worst / spread | physical hover mean (deg) median / worst / spread | chip tilt error vs truth (deg) median / worst / spread |\n|---|---|---|---|\n| nominal | 0.0494 / 0.0498 / 0.000787 | 0.437 / 0.743 / 0.519 | 2.87 / 3.78 / 1.7 |\n| quiet | 0.0492 / 0.0501 / 0.00337 | 0.224 / 0.419 / 0.291 | 2.12 / 2.59 / 0.848 |\n| harsh | 0.0472 / 0.049 / 0.00287 | 0.844 / 0.93 / 0.571 | 3.89 / 4.39 / 1.52 |\n| worst | 0.0495 / 0.0526 / 0.00588 | 2.79 / 2.93 / 2.31 | 7.61 / 8.7 / 3.31 |\n\nQuasi-static rule chosen by the WORST case over all profiles and seeds (min coverage 10%): {'gyro_max_dps': 50.0, 'accel_tol_mps2': 0.5, 'window_s': 0.25, 'g': 9.81}; tuned on nominal only: {'gyro_max_dps': 50.0, 'accel_tol_mps2': 0.1, 'window_s': 1.0, 'g': 9.81}.\n\n| rule | profile | worst p95 contamination of selected samples (deg) | worst coverage |\n|---|---|---|---|\n| worst-case choice | nominal | 10 | 1.00 |\n| tuned on nominal | nominal | 0.395 | 0.85 |\n| default (50 dps, 0.3 m/s^2, 0.5 s) | nominal | 10 | 1.00 |\n| worst-case choice | quiet | 10 | 1.00 |\n| tuned on nominal | quiet | 4.6e-05 | 0.86 |\n| default (50 dps, 0.3 m/s^2, 0.5 s) | quiet | 10 | 1.00 |\n| worst-case choice | harsh | 10 | 1.00 |\n| tuned on nominal | harsh | 7.82 | 0.11 |\n| default (50 dps, 0.3 m/s^2, 0.5 s) | harsh | 10 | 0.99 |\n| worst-case choice | worst | 10 | 1.00 |\n| tuned on nominal | worst | inf | 0.00 |\n| default (50 dps, 0.3 m/s^2, 0.5 s) | worst | 10 | 0.65 |\n\nRule grid (best 6 of 30, and the default):\n\n| gyro max (dps) | accel tol (m/s^2) | window (s) | worst p95 contamination (deg) | median (deg) | worst coverage |\n|---|---|---|---|---|---|\n| 50 | 0.1 | 0.5 | 10 | 0.903 | 0.01 |\n| 50 | 0.1 | 0.25 | 10 | 1.43 | 0.02 |\n| 20 | 0.1 | 0.5 | 10 | 2.46 | 0.01 |\n| 20 | 0.1 | 0.25 | 10 | 2.96 | 0.02 |\n| 20 | 0.2 | 0.25 | 10 | 10 | 0.14 |\n| 50 | 0.2 | 0.25 | 10 | 10 | 0.14 |\n| 50 | 0.3 | 0.5 | 10 | 10 | 0.65 |\n\n| knob (x4, others nominal, seed 1) | physical hover mean (deg) | change vs nominal (deg) | chip tilt error (deg) |\n|---|---|---|---|\n| gyro_bias | 1.9 | +1.47 | 2.46 |\n| gyro_noise | 0.44 | +0.00351 | 2.08 |\n| accel_noise | 0.512 | +0.0756 | 2.08 |\n| accel_bias | 0.433 | -0.0039 | 2.79 |\n| mag_hard_iron | 0.686 | +0.249 | 4.09 |\n"
+}

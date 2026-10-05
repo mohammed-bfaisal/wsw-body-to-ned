@@ -7,8 +7,8 @@ from pathlib import Path
 import pytest
 
 SRC = Path(__file__).resolve().parents[2] / "src" / "bodyned"
-ALGORITHM_MODULES = ["e07/selection.py", "e07/validation.py", "e07/gimbal.py", "core/quat.py", "core/frames.py",
-                     "core/metrics.py", "core/conventions.py"]
+ALGORITHM_MODULES = ["e07/selection.py", "e07/validation.py", "e07/gimbal.py", "e07/quality.py", "core/quat.py",
+                     "core/frames.py", "core/metrics.py", "core/conventions.py"]
 FORBIDDEN_IMPORTS = {"bodyned.e07.scoring", "scoring", ".scoring", "satsim_client.kit"}
 FORBIDDEN_WORDS = ("truth.json", "load_truth", "truth_attitude", ".truth")
 

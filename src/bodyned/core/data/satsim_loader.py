@@ -241,13 +241,14 @@ def record_scenario(scenario: str | Path | dict[str, Any], duration_s: float | N
     finally:
         extensions.attach = orig
     prof = doc.get("profile", "nominal")
-    meta = {"source": "TWIN",
+    segments = scenario_segments(doc)
+    meta: dict[str, Any] = {"source": "TWIN",
             "provenance": _prov("TWIN", stem, int(runner.cfg.seed), str(prof), output_hash=rep.output_hash,
                                 scenario_path=None if scen_path is None else scen_path.as_posix()),
-            "segments": scenario_segments(doc)}
+            "segments": segments}
     log = rows_to_log(rows, meta)
-    if meta["segments"]:
-        log.columns["segment"] = label_segments(log.t, meta["segments"])
+    if segments:
+        log.columns["segment"] = label_segments(log.t, segments)
     return log, getattr(runner, "truth", None)
 
 

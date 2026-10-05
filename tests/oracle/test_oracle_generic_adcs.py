@@ -14,11 +14,10 @@ from pathlib import Path
 
 import numpy as np
 import pytest
+from nasa_helpers import NASA, build_c, run_exe
 
 from bodyned.core import quat as Q
 from bodyned.core.conventions import Convention, convert
-
-from nasa_helpers import NASA, build_c, run_exe
 
 GA = NASA / "nasa-itc/generic_adcs/fsw/shared"
 HARNESS = Path(__file__).resolve().parent / "c" / "generic_adcs_harness.c"

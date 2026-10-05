@@ -191,8 +191,8 @@ def summary_table(pitches=DEFAULT_PITCHES, noise_deg: float = 0.1, seed: int = 1
 
 
 def table_markdown(rows: list[dict[str, Any]], noise_deg: float = 0.1) -> str:
-    head = (f"| pitch (deg) | Euler sensitivity (deg/deg) | 1/cos(pitch) | condition number | yaw err rms (deg) | "
-            f"roll err rms (deg) | Euler gain | quaternion err rms (deg) | quaternion gain | singular flagged |\n"
+    head = ("| pitch (deg) | Euler sensitivity (deg/deg) | 1/cos(pitch) | condition number | yaw err rms (deg) | "
+            "roll err rms (deg) | Euler gain | quaternion err rms (deg) | quaternion gain | singular flagged |\n"
             "|---|---|---|---|---|---|---|---|---|---|\n")
     body = "".join(
         f"| {r['pitch_deg']:g} | {r['euler_sensitivity']:.3g} | {r['analytic_1_over_cos']:.3g} | "

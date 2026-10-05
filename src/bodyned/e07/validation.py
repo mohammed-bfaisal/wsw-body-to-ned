@@ -36,13 +36,14 @@ class ValidationResult:
     physical_excluded: dict[str, Any]
     by_segment: dict[str, dict[str, Any]]
     arrays: dict[str, np.ndarray] = field(repr=False, default_factory=dict)
+    quality: dict[str, Any] = field(default_factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         return {"source": self.source, "provenance": self.provenance_line, "g_ned_mps2": self.g_ned,
                 "selection": self.selection, "pipeline_vs_gravity_register": self.pipeline,
                 "physical_vs_accelerometer_quasi_static": self.physical,
                 "physical_vs_accelerometer_excluded_samples": self.physical_excluded,
-                "by_segment": self.by_segment}
+                "by_segment": self.by_segment, "quality_flags": self.quality}
 
 
 def predicted_and_measured(log: ImuLog, g: float = F.G_CHALLENGE) -> dict[str, np.ndarray]:
@@ -68,12 +69,22 @@ def _report(pred: np.ndarray, meas: np.ndarray, mask: np.ndarray) -> dict[str, A
 
 
 def validate(log: ImuLog, rule: SelectionRule = SelectionRule(), mode: str | None = None,
-             g: float = F.G_CHALLENGE) -> ValidationResult:
-    """``mode`` None = ``both`` (rule AND flight-plan label) when the log has segment labels, else ``rule``."""
+             g: float = F.G_CHALLENGE, qc: bool = True) -> ValidationResult:
+    """``mode`` None = ``both`` (rule AND flight-plan label) when the log has segment labels, else ``rule``.
+    ``qc``: exclude samples flagged bad by :mod:`bodyned.e07.quality` (NACK rows, stuck images, saturation, a stuck
+    gyro axis) from every statistic; the flag counts are reported."""
     if mode is None:
         mode = "both" if log.segment is not None and any(str(s) for s in log.segment) else "rule"
     pm = predicted_and_measured(log, g)
     valid, reg_ok = pm["valid"], pm["reg_ok"]
+    quality: dict[str, Any] = {}
+    if qc and log.has("ax", "ay", "az", "gx", "gy", "gz"):
+        from .quality import flags
+
+        fq = flags(log)
+        quality = fq["counts"]
+        valid = valid & ~fq["bad"]
+        reg_ok = reg_ok & ~fq["bad"]
     sel, info = select(log, rule, mode)
     phys = sel & valid
     excl = (~sel) & valid
@@ -97,7 +108,7 @@ def validate(log: ImuLog, rule: SelectionRule = SelectionRule(), mode: str | Non
                             pipeline=_report(pm["g_pred"], pm["g_reg"], reg_ok),
                             physical=_report(pm["g_pred"], pm["g_acc"], phys),
                             physical_excluded=_report(pm["g_pred"], pm["g_acc"], excl),
-                            by_segment=by_seg, arrays=arrays)
+                            by_segment=by_seg, arrays=arrays, quality=quality)
 
 
 def plot_validation(res: ValidationResult, path, label: str | None = None):

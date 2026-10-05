@@ -69,3 +69,26 @@ checkout `..\wsw-satsim`, add `..\wsw-satsim\src` to `PYTHONPATH`). No network i
 python -m pytest -q -p no:cacheprovider                    # everything (satsim tests skip without satsim)
 set BODYNED_NO_SATSIM=1 & python -m pytest -q -p no:cacheprovider   # prove it passes without satsim
 ```
+
+## Satsim (digital twin) connection
+
+satsim is optional. With the sibling checkout on `PYTHONPATH` (`..\wsw-satsim\src`):
+
+- `bodyned run --source satsim` runs `scenarios/e07_hover_forward_yaw.yaml` on a PRIVATE in-process twin (event clock,
+  deterministic) and reads the BNO055 register block on every 100 Hz sample. The shared `satsim up` twin is a
+  free-falling LEO CubeSat (no gravity to validate against); `bodyned peek` only reads it.
+- Ports come from `config/satsim_endpoints.json`; the driver (twin / replay / real) is one line in `config/site.yaml`.
+- `bodyned.satsim_seam.probe(twin)` is the hook satsim's all-repos check calls (E7 row: PASS).
+- Twin tuning per PLAN_00 Appendix T: `docs/SATSIM_CONNECTION.md` (T1-T10 map and the circularity statement),
+  `docs/TWIN_SENSITIVITY_E7.md` (`bodyned sweep`), `docs/HARDWARE_DAY_wsw-body-to-ned.md`, fault rehearsal in
+  `docs/evidence/e07_fault_rehearsal.md`, golden replay set `tests/data/golden_e07/`
+  (`bodyned run --source replay:tests/data/golden_e07`, works offline without satsim).
+- Requests to satsim: `docs/SATSIM_REQUESTS.md` (bodyned-01 gravity register in the HAL sample and datasets;
+  bodyned-02 twin fusion tilt error, observation).
+
+## Core vendor bundle for E8-E10
+
+`python scripts/export_core.py` builds `dist/core_vendor/` (committed): `core/`, `VENDOR_MANIFEST.json` (sha256 of
+every file), `check_vendor.py`, `test_vendor_drift.py`, and a README with the copy commands. wsw-gyro-drift,
+wsw-sensor-fusion and wsw-rate-estimation copy it into `src/<pkg>/_core/`; they never import this repo.
+`python scripts/export_core.py --check` fails if the bundle is out of date with `src/bodyned/core`.

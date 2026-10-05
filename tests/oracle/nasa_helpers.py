@@ -7,7 +7,6 @@ at the end of the run and written to reports/oracle_agreement.json (reports/ is 
 
 from __future__ import annotations
 
-import json
 import shutil
 import subprocess
 import types

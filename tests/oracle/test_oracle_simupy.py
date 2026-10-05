@@ -9,11 +9,10 @@ imported).
 
 import numpy as np
 import pytest
+from nasa_helpers import NASA, load_nasa_module
 
 from bodyned.core import frames as F
 from bodyned.core import quat as Q
-
-from nasa_helpers import NASA, load_nasa_module
 
 SRC = NASA / "nasa/simupy-flight/simupy_flight/kinematics.py"
 

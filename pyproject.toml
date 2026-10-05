@@ -42,7 +42,9 @@ src = ["src", "tests"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B"]
-ignore = ["E741"]
+# E501: long lines are markdown tables and NASA-INSPIRATION headers in docstrings; B905: zip over arrays of
+# equal, checked length; B008: the default SelectionRule() is a frozen (immutable) dataclass.
+ignore = ["E741", "E501", "B905", "B008"]
 
 [tool.mypy]
 python_version = "3.12"

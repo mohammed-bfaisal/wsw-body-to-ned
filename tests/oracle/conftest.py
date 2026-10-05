@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 
 import pytest
-from nasa_helpers import REPO, _RESULTS
+from nasa_helpers import _RESULTS, REPO
 
 
 @pytest.fixture

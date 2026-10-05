@@ -13,10 +13,9 @@ compiled in place); if it is absent it is rebuilt into pytest's temp dir from th
 
 import numpy as np
 import pytest
+from nasa_helpers import NASA, TOOLS, build_c, run_exe
 
 from bodyned.core import quat as Q
-
-from nasa_helpers import NASA, TOOLS, build_c, run_exe
 
 G = NASA / "nasa/gunns"
 SEQ_MAP = {123: "XYZ", 132: "XZY", 213: "YXZ", 231: "YZX", 312: "ZXY", 321: "ZYX"}

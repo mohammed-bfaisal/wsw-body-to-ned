@@ -44,7 +44,7 @@ def test_without_satsim_raises_clearly():
             "assert not S.satsim_available()\n"
             "try:\n    S.record_scenario('x.yaml')\nexcept S.SatsimUnavailable as e:\n    print('OK', e)\n")
     r = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=60,
-                       env={"PYTHONPATH": str(REPO / "src"), "SYSTEMROOT": __import__("os").environ.get("SYSTEMROOT", "")},
+                       env={**__import__("os").environ, "PYTHONPATH": str(REPO / "src")},
                        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
     assert r.returncode == 0, r.stderr
     assert "OK satsim not installed" in r.stdout

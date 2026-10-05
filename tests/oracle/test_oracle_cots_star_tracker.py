@@ -9,11 +9,10 @@ The module is imported directly (it needs only numpy) by executing its source wi
 
 import numpy as np
 import pytest
+from nasa_helpers import NASA, load_nasa_module
 
 from bodyned.core import quat as Q
 from bodyned.core.conventions import Convention, convert
-
-from nasa_helpers import NASA, load_nasa_module
 
 SRC = NASA / "nasa/COTS-Star-Tracker/py_src/star_tracker/star_tracker/array_transformations.py"
 

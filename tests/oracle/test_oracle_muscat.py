@@ -12,10 +12,9 @@ Conventions in the oracle:
 
 import numpy as np
 import pytest
+from nasa_helpers import NASA
 
 from bodyned.core import quat as Q
-
-from nasa_helpers import NASA
 
 D = NASA / "nasa/muscat/Supporting_Functions/attitude_math"
 
