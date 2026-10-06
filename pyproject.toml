@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wsw-body-to-ned"
+version = "0.1.0"
+description = "WSW 2026 Experiment 7: BNO055 quaternion body-to-NED transform, gravity validation, gimbal-lock demo"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.24", "scipy>=1.10", "matplotlib>=3.7", "PyYAML>=6"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "hypothesis>=6", "ruff", "mypy"]
+satsim = []  # satsim is optional and comes from the sibling checkout (PYTHONPATH=..\wsw-satsim\src)
+
+[project.scripts]
+bodyned = "bodyned.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+bodyned = ["e07/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+markers = [
+    "satsim: needs the satsim package (skips with 'satsim not installed')",
+    "twin: needs the running shared twin (skips with 'twin not running')",
+    "oracle: cross-check against NASA source code or its compiled harness",
+    "slow: takes more than ~10 s",
+]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B"]
+# E501: long lines are markdown tables and NASA-INSPIRATION headers in docstrings; B905: zip over arrays of
+# equal, checked length; B008: the default SelectionRule() is a frozen (immutable) dataclass.
+ignore = ["E741", "E501", "B905", "B008"]
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+files = ["src/bodyned/core"]

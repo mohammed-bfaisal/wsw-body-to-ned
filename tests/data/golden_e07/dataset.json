@@ -1,0 +1,30 @@
+{
+  "schema": "bodyned-golden-v2",
+  "source": "TWIN",
+  "replay_label": "REPLAY",
+  "label": "TWIN - from the digital twin; not measured on hardware",
+  "provenance": {
+    "source": "TWIN",
+    "satsim_version": "1.0.0",
+    "satsim_commit": "56364df833bea4a036823ef4a5c82560dc5f9a04",
+    "scenario": "e07_hover_forward_yaw",
+    "scenario_sha256": "6478ee5dcb523ffc8595f3103092167a7c702f0d4ba54835dda4cb3044bb61e9",
+    "seed": 71,
+    "profile": "nominal",
+    "output_hash": "62bf1ceebe48e8242056df9f039bc8b538cd5e43e3279cf3c45de93fa361df6b",
+    "format": "satsim dataset imu.csv",
+    "decimation": "every 2nd sample (50 Hz)"
+  },
+  "rate_hz": 50,
+  "samples": 2968,
+  "files": {
+    "imu.csv": {
+      "sha256": "06f3053e46a8f4c287666392cf00584e183b5321f785359a6d4288d8e730c6af",
+      "bytes": 614586
+    },
+    "truth.json": {
+      "sha256": "991eff8c0a658c2040547b606fc6f82fd9aef4dc8b1c1100fadf05054eba8570",
+      "bytes": 83467
+    }
+  }
+}

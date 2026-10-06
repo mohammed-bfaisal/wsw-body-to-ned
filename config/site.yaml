@@ -1,0 +1,13 @@
+# Device driver selection for this repo (satsim HAL site format). Switching to hardware is ONE line:
+#   devices.imu.driver: twin  ->  real      (or replay)
+# The twin port is NOT taken from here: bodyned reads it from config/satsim_endpoints.json
+# (`satsim endpoints --write config/satsim_endpoints.json`); the value below is only satsim's own fallback.
+devices:
+  imu:
+    driver: twin
+    twin: {bus: tcp, host: 127.0.0.1, port: 7710}
+    replay: {trace: tests/data/golden_e07/trace.satsim}
+    real: {bus: 1}
+    addresses: [40, 41]
+    mode: NDOF
+    mapping: {axis_remap: [0, 1, 2], axis_sign: [1, 1, 1], scale: [1, 1, 1], bias: [0, 0, 0]}

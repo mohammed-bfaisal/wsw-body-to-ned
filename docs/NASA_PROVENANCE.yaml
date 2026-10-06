@@ -1,0 +1,113 @@
+# NASA provenance for wsw-body-to-ned (Experiment 7). Schema: PLAN_00 "docs/NASA_PROVENANCE.yaml schema".
+# Nothing from any NASA repository is copied into this repo. Oracles run against the NASA files in place
+# (Python executed from source without writing bytecode; C/C++ compiled into a temporary directory).
+- id: P-bodyned-01
+  experiment: E7
+  nasa_source: {repo: nasa/COTS-Star-Tracker, commit: "a0c27d93053364bc39be63ef4c1229317986e144", path: py_src/star_tracker/star_tracker/array_transformations.py, symbol: "quat2attitude_matrix; rx_passive; ry_passive; rz_passive; attitude_matrix2quat"}
+  licence: BSD-3-Clause
+  role: ORACLE
+  our_files: [src/bodyned/core/quat.py, src/bodyned/core/conventions.py, tests/oracle/test_oracle_cots_star_tracker.py]
+  summary: "Scalar-last passive attitude matrix (Markley & Crassidis 2014 eq. 2.125) as the judge of our quaternion-to-DCM conversion."
+  adaptation: "Imported directly (needs only numpy); compared after an explicit Shuster scalar-last -> Hamilton scalar-first conversion (A = R^T)."
+  verification: [tests/oracle/test_oracle_cots_star_tracker.py::test_quat2attitude_matrix_10k, tests/oracle/test_oracle_cots_star_tracker.py::test_passive_elementary_rotations, tests/oracle/test_oracle_cots_star_tracker.py::test_attitude_matrix2quat]
+  status: used
+  notes: "10,000 random unit quaternions, max abs error 8.9e-16."
+- id: P-bodyned-02
+  experiment: E7
+  nasa_source: {repo: nasa/muscat, commit: "d8a0739426a23b3e25dc66e0fa4b7152972c11df", path: Supporting_Functions/attitude_math/, symbol: "quaternionToRotationMatrix.m; func_quat2euler.m; ConvertAttitude.m"}
+  licence: Apache-2.0
+  role: ORACLE
+  our_files: [src/bodyned/core/quat.py, tests/oracle/test_oracle_muscat.py]
+  summary: "MATLAB read as specification: scalar-last active DCM, ZYX extraction with pitch clamping, Schaub passive DCM and 3-2-1 extraction."
+  adaptation: "Arithmetic re-implemented in NumPy inside the test (MATLAB never run); each port is tied to the NASA file by verbatim formula-line checks."
+  verification: [tests/oracle/test_oracle_muscat.py::test_quaternionToRotationMatrix, tests/oracle/test_oracle_muscat.py::test_func_quat2euler_and_clamp, tests/oracle/test_oracle_muscat.py::test_ConvertAttitude_quaternion_dcm_321, tests/oracle/test_oracle_muscat.py::test_ConvertAttitude_has_no_clamp_but_ours_is_finite]
+  status: used
+  notes: "Finding F2 in docs/ORACLE_FINDINGS.md: ConvertAttitude '321' has no asin clamp; func_quat2euler clamps without a singularity flag."
+- id: P-bodyned-03
+  experiment: E7
+  nasa_source: {repo: nasa/gunns, commit: "b633c7617d26eb41f6e0ab85f0dfb055761d4a47", path: aspects/dynamics/GunnsDynEulerBase.cpp, symbol: "GunnsDynEulerBase::update, TOLSING, GunnsDynEuler{123,132,213,231,312,321}"}
+  licence: NOSA-1.3
+  role: ORACLE
+  our_files: [src/bodyned/core/quat.py, src/bodyned/e07/gimbal.py, tests/oracle/test_oracle_gunns.py]
+  summary: "Euler extraction near gimbal lock: a 1e-6 rad singular band (TOLSING = sin(pi/2 - 1e-6)) inside which the third angle is set to 0 and a singularity code is reported."
+  adaptation: "Our extraction is the quaternion-direct general method (Bernardes & Viollet 2022) for all 12 sequences; the singular band width and third-angle-zero behaviour follow GUNNS. Compared numerically with the GUNNS code compiled read-only (PLAN 15 harness); GUNNS quaternions are left-handed (conjugate)."
+  verification: [tests/oracle/test_oracle_gunns.py::test_tolsing_definition_in_source, tests/oracle/test_oracle_gunns.py::test_euler_extraction_matches_gunns]
+  status: used
+  notes: "6 sequences x 400 cases; non-singular max 2.3e-10 rad, inside the band 6.3e-7 rad; singular flags identical."
+- id: P-bodyned-04
+  experiment: E7
+  nasa_source: {repo: nasa-itc/generic_adcs, commit: "09a604fc10c8c79981ffeb2ee1792c7719674a10", path: fsw/shared/generic_adcs_utilities.c, symbol: "QxV; QTxV; Q2C; SimpRot"}
+  licence: none/all-rights-reserved
+  role: CITED-ONLY
+  our_files: [tests/oracle/test_oracle_generic_adcs.py, tests/oracle/c/generic_adcs_harness.c]
+  summary: "42-heritage quaternion utilities used by NOS3's generic ADCS; read and cited, numeric comparison only."
+  adaptation: "Nothing copied. Our own harness calls the four functions through the NASA header; the NASA file is compiled in place (read-only) into pytest's temp dir, as PLAN_07 task 7.6(d) allows."
+  verification: [tests/oracle/test_oracle_generic_adcs.py::test_qxv_qtxv_q2c, tests/oracle/test_oracle_generic_adcs.py::test_simprot]
+  status: used
+  notes: "Finding F3: QxV(q, v) = Q2C(q) v = our rotate_passive."
+- id: P-bodyned-05
+  experiment: E7
+  nasa_source: {repo: nasa-itc/42, commit: "edc7457615c81e6b969a5c61c03aaf67df7e763d", path: Kit/Source/dcmkit.c, symbol: "Q2C; C2Q; A2C; C2A; mathkit.c::QxQ"}
+  licence: NOSA-1.3
+  role: ORACLE
+  our_files: [src/bodyned/core/conventions.py, src/bodyned/core/quat.py, tests/oracle/test_oracle_42.py]
+  summary: "Scalar-last passive DCM, all 12 Euler sequences, and the JPL quaternion product as judges of our conversions and of the Shuster-convention product."
+  adaptation: "Prebuilt PLAN 15 harness (or rebuilt from it into a temp dir); compared after explicit convention conversion. Copying with notice would be allowed (NOSA 1.3) but nothing was copied."
+  verification: [tests/oracle/test_oracle_42.py::test_q2c_and_c2q, tests/oracle/test_oracle_42.py::test_a2c_and_c2a_all_12_sequences, tests/oracle/test_oracle_42.py::test_qxq_is_shuster_product]
+  status: used
+  notes: "Fetched by PLAN 15 (sparse clone); the plan text lists 42 as missing, it is present now."
+- id: P-bodyned-06
+  experiment: E7
+  nasa_source: {repo: nasa/simupy-flight, commit: "70754e6916afc206e8c0abb386d1a9c98bf8f561", path: simupy_flight/kinematics.py, symbol: body_to_NED_dcm}
+  licence: NOSA-1.3
+  role: ORACLE
+  our_files: [src/bodyned/core/frames.py, tests/oracle/test_oracle_simupy.py]
+  summary: "Known trap encoded as a test: body_to_NED_dcm returns the NED -> body matrix; its transpose equals our FRD -> NED rotation."
+  adaptation: "kinematics.py executed from source (numpy only); the package __init__ (needs erfa) is not imported."
+  verification: [tests/oracle/test_oracle_simupy.py::test_body_to_ned_dcm_is_ned_to_body, tests/oracle/test_oracle_simupy.py::test_gravity_prediction_with_simupy_matrix]
+  status: used
+  notes: "Finding F1."
+- id: P-bodyned-07
+  experiment: E7
+  nasa_source: {repo: nasa/giant, commit: "2c2225a90eef8f99cbb4f56c8e91999bc722d267", path: giant/rotations/, symbol: "Rotation; quaternion conversions"}
+  licence: Apache-2.0
+  role: ORACLE
+  our_files: []
+  summary: "Considered as a further scalar-last quaternion oracle."
+  adaptation: "none"
+  verification: []
+  status: rejected
+  notes: "Present locally but `import giant.rotations` fails on Python 3.12 (TypeError in giant/_typing.py); the same maths is covered by 42, COTS-Star-Tracker, GUNNS, muscat and scipy. Finding F4."
+- id: P-bodyned-08
+  experiment: E7
+  nasa_source: {repo: nasa/jeod, commit: "b2f8a3913424b7a4ea2e59c604dda008c9dea6ed", path: models/utils/quaternion/, symbol: "left transformation quaternion"}
+  licence: NOSA-1.3
+  role: CITED-ONLY
+  our_files: [src/bodyned/core/conventions.py]
+  summary: "Left-handed (left transformation) quaternion convention named in Convention.LEFT_HANDED_SCALAR_FIRST."
+  adaptation: "Not built (large C++ framework); the left-handed convention is validated numerically through GUNNS instead."
+  verification: [tests/unit/test_conventions_frames.py::test_left_handed_is_conjugate]
+  status: rejected
+  notes: "Present locally, not used as an executable oracle."
+- id: P-bodyned-09
+  experiment: E7
+  nasa_source: {repo: nasa/trick, commit: "04f492da4eb93caa2873d02509353497aa65e4b2", path: "", symbol: ""}
+  licence: NOSA-1.3
+  role: CITED-ONLY
+  our_files: []
+  summary: "Simulation framework named in PLAN_00's convention table (left-handed quaternions)."
+  adaptation: "none"
+  verification: []
+  status: rejected
+  notes: "Present locally; nothing in Trick itself is needed for E7 (the JEOD/GUNNS family convention is covered by GUNNS)."
+- id: P-bodyned-10
+  experiment: E7
+  nasa_source: {repo: nasa/libSPRITE, commit: "b49683d5727157945207a2cbf2b4a3ddee3fdfd3", path: math/, symbol: "Quaternion; DCM; Euler"}
+  licence: see license.pdf (not machine-checked)
+  role: CITED-ONLY
+  our_files: []
+  summary: "C++ quaternion / DCM / Euler classes; checked as PLAN_07 asked."
+  adaptation: "none"
+  verification: []
+  status: rejected
+  notes: "Licence only in a PDF; covered by the other oracles, so not used."
