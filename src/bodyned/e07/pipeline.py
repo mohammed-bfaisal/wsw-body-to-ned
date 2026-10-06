@@ -53,14 +53,10 @@ def load_source(source: str, seed: int | None = None, profile: str | None = None
     if kind in ("csv", "jsonl") and path:
         return load_any(path, mapping=mapping, mapping_profile=mapping_profile), None
     if kind == "replay" and path:
-        p = Path(path)
-        f = p / "imu.csv" if p.is_dir() else p
-        log = load_any(f, source="REPLAY")
-        truth = None
-        tp = (p if p.is_dir() else p.parent) / "truth.json"
-        if tp.exists():
-            truth = json.loads(tp.read_text(encoding="utf-8"))
-        return log, truth
+        # satsim's own dataset format (bodyned-01 DONE) or our canonical CSV: segments from the flight plan
+        from ..satsim_dataset import load_dataset
+
+        return load_dataset(path, source="REPLAY")
     raise ValueError(f"unknown source {source!r}: use synthetic, satsim, csv:<path>, jsonl:<path> or replay:<dir>")
 
 
