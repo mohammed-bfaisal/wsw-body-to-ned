@@ -85,6 +85,8 @@ satsim is optional. With the sibling checkout on `PYTHONPATH` (`..\wsw-satsim\sr
   (`bodyned run --source replay:tests/data/golden_e07`, works offline without satsim).
 - Requests to satsim: `docs/SATSIM_REQUESTS.md` (bodyned-01 gravity register in the HAL sample and datasets;
   bodyned-02 twin fusion tilt error, observation).
+  Both DONE in satsim (2026-10-06): the golden set is satsim's own dataset format with the gravity register
+  (bodyned-01, shim removed); the twin's fused tilt error is documented in satsim 7a97675 (bodyned-02).
 
 ## Core vendor bundle for E8-E10
 

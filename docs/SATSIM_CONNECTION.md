@@ -46,3 +46,6 @@ the raw accelerometer) is not circular in this sense, but its size on the twin i
 - bodyned-01 (OPEN): gravity and linear acceleration registers are read directly from the register block because
   satsim's `ImuSample`, replay trace and `dataset record` CSV drop them. The golden set is therefore in our
   canonical CSV, not satsim's dataset format.
+  UPDATE 2026-10-06: DONE in satsim (96954a7, 706bd8a, 33e8db8); shim removed. The golden set is satsim's own
+  dataset format and the REPLAY driver carries gravity (`bodyned.satsim_dataset`). bodyned-02 DONE as documentation
+  (satsim 7a97675, TWIN_FIDELITY_PLAN16.md tilt table). See docs/SATSIM_REQUESTS.md, follow-up section.
