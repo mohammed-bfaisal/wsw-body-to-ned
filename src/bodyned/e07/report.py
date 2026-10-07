@@ -140,7 +140,7 @@ def write_pdf(path: Path, md_text: str, figs: dict[str, Path], label: str) -> Pa
             ax.imshow(img)
             ax.axis("off")
             fig.text(0.04, 0.008, label, fontsize=6, color="0.35")
-            pdf.savefig(fig)
+            pdf.savefig(fig, dpi=300)
             plt.close(fig)
     return path
 
