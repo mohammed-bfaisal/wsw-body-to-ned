@@ -10,3 +10,8 @@ reports/
 .venv*/
 dist/*
 !dist/core_vendor/
+
+# process logs and AI context files (kept locally, not published)
+internal/
+CLAUDE.md
+.claude/
